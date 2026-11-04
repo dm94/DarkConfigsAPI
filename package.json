@@ -1,6 +1,7 @@
 {
   "name": "dark-configs-api",
   "version": "1.4.0",
+  "packageManager": "pnpm@11.17.0",
   "description": "API for https://github.com/dm94/DarkConfigs",
   "type": "module",
   "scripts": {
