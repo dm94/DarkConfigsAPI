@@ -1,4 +1,4 @@
-import { version, description, author, homepage, bugs, name } from "../../package.json";
+import { author, bugs, description, homepage, name, version } from "../../package.json";
 
 export const schema = {
   openapi: {

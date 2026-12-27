@@ -1,27 +1,20 @@
-FROM node:18-alpine AS deps
-# Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
-RUN apk add --no-cache libc6-compat
+FROM oven/bun:1-alpine AS deps
 WORKDIR /app
-COPY package.json pnpm-lock.yaml ./
-RUN npm install -g pnpm
-RUN pnpm install --frozen-lockfile
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile --ignore-scripts
 
-FROM node:18-alpine AS builder
-ARG APP_ENV
+FROM oven/bun:1-alpine AS builder
 WORKDIR /app
 COPY . .
-COPY .env.$APP_ENV .env
 COPY --from=deps /app/node_modules ./node_modules
-RUN npm run build
+RUN bun run build
 
-FROM node:18-alpine AS runner
+FROM oven/bun:1-alpine AS runner
 WORKDIR /usr/app
-ARG APP_ENV
-COPY --from=builder /app/build ./build
-COPY package.json ./
-COPY .env.$APP_ENV .env
-RUN npm install -g pnpm
-RUN pnpm install --prod
-USER node
 ENV NODE_ENV="production"
-CMD ["npm", "start"]
+COPY package.json bun.lock ./
+RUN bun install --production --frozen-lockfile --ignore-scripts
+COPY --from=builder /app/build ./build
+USER bun
+EXPOSE 3000
+CMD ["bun", "build/index.js"]

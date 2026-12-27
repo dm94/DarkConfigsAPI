@@ -1,5 +1,6 @@
-import { getAccessToken, getUser } from "@/services/DiscordAPI";
 import type { FastifyPluginAsync } from "fastify";
+
+import { getAccessToken, getUser } from "@/services/DiscordAPI";
 
 const routes: FastifyPluginAsync = async (server) => {
   server.post(

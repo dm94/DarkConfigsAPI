@@ -1,7 +1,8 @@
-import type { FastifyPluginAsync } from "fastify";
 import { Type } from "@sinclair/typebox";
-import type { UserTokenInfo } from "@/types/token";
+import type { FastifyPluginAsync } from "fastify";
+
 import type { ConfigInfo } from "@/types/configinfo";
+import type { UserTokenInfo } from "@/types/token";
 
 const routes: FastifyPluginAsync = async (server) => {
   server.get(
