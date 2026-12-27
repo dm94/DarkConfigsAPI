@@ -2,22 +2,21 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "bundler",
     "lib": ["esnext"],
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "sourceMap": true,
     "outDir": "build",
-    "baseUrl": "src",
     "skipLibCheck": true,
     "strict": true,
     "noImplicitAny": false,
     "resolveJsonModule": true,
+    "types": ["bun", "node"],
     "typeRoots": ["node_modules/@types", "types"],
-    "baseUrl": "./src",
     "paths": {
-      "@/*": ["*"],
-      "@types/*": ["types/*"]
+      "@/*": ["./src/*"],
+      "@types/*": ["./src/types/*"]
     }
   },
   "include": ["src/**/*.ts", "tests/**/*.ts"],

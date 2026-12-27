@@ -1,5 +1,5 @@
 import server from '../../src/server.js';
-import { describe, test, expect } from 'vitest';
+import { describe, test, expect } from 'bun:test';
 
 describe('Protected routes', () => {
   test('POST /configs requires auth', async () => {
@@ -12,6 +12,6 @@ describe('Protected routes', () => {
         config: { GENERAL: {} },
       },
     });
-    expect(response.statusCode).eq(401);
+    expect(response.statusCode).toBe(401);
   });
 });

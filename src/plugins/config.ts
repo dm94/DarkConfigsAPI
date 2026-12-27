@@ -47,7 +47,7 @@ const configPlugin: FastifyPluginAsync = async (server) => {
   if (!valid) {
     throw new Error(`.env file validation failed - ${JSON.stringify(validate.errors, null, 2)}`);
   }
-  server.decorate("config", process.env);
+  server.decorate("config", process.env as Config);
 };
 
 declare module "fastify" {

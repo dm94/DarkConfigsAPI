@@ -2,18 +2,11 @@
 API for https://github.com/dm94/DarkConfigs
 ## Installation
 
-With npm
+With bun
 
 ```bash
-  npm install
-  npm run dev
-```
-
-With pnpm
-
-```bash
-  pnpm install
-  pnpm run dev
+  bun install
+  bun run dev
 ```
 
 ## Swagger UI

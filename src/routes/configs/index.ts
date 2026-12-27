@@ -8,7 +8,7 @@ import {
 import { cleanConfig, getEnabledFeatures } from "@/utils/configcleaner";
 import { Type } from "@sinclair/typebox";
 import type { FastifyPluginAsync } from "fastify";
-import { type ConfigInfo, ConfigInfoSchema } from "types/configinfo";
+import { type ConfigInfo, ConfigInfoSchema } from "@/types/configinfo";
 
 const routes: FastifyPluginAsync = async (server) => {
   server.get<GetConfigsRequest, { Reply: ConfigInfo[] }>(
@@ -69,7 +69,7 @@ const routes: FastifyPluginAsync = async (server) => {
           page -= 1;
         }
 
-        let sort = {
+        let sort: Record<string, 1 | -1> = {
           karma: -1,
         };
 

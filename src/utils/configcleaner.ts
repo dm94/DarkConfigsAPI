@@ -127,7 +127,7 @@ export const cleanDisabledFeatures = (config: ConfigFile): ConfigFile => {
 
   const pluginInfo = config.PLUGIN_INFOS;
   const pluginInfoCopy: {
-    [key: string]: unknown;
+    [key: string]: PluginInfo;
   } = {};
 
   const keys = Object.keys(pluginInfo);
