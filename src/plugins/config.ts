@@ -1,8 +1,8 @@
 import "dotenv/config";
-import fp from "fastify-plugin";
-import type { FastifyPluginAsync } from "fastify";
 import { type Static, Type } from "@sinclair/typebox";
 import Ajv from "ajv";
+import type { FastifyPluginAsync } from "fastify";
+import fp from "fastify-plugin";
 
 export enum NodeEnv {
   development = "development",
@@ -21,9 +21,10 @@ export enum LogLevel {
 
 const ConfigSchema = Type.Object({
   NODE_ENV: Type.Enum(NodeEnv),
-  LOG_LEVEL: Type.Enum(LogLevel),
-  API_HOST: Type.String(),
-  API_PORT: Type.String(),
+  LOG_LEVEL: Type.Optional(Type.Enum(LogLevel, { default: LogLevel.info })),
+  API_HOST: Type.Optional(Type.String({ default: "0.0.0.0" })),
+  API_PORT: Type.Optional(Type.String({ default: "3000" })),
+  PORT: Type.Optional(Type.String()),
   MONGODB_CONNECTION: Type.Optional(Type.String()),
   DISCORD_CLIENT_ID: Type.String(),
   DISCORD_CLIENT_SECRET: Type.String(),

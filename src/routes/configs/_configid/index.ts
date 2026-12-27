@@ -1,15 +1,16 @@
-import { ConfigFileSchema } from "@/types/configfile";
+import { Type } from "@sinclair/typebox";
 import type { FastifyPluginAsync } from "fastify";
+
+import { addDownloads } from "@/services/adddownload";
+import { ConfigFileSchema } from "@/types/configfile";
 import { type ConfigInfo, ConfigInfoSchema } from "@/types/configinfo";
-import { cleanConfig } from "@/utils/configcleaner";
 import {
   type GetConfigRequest,
   TypeKarmaVote,
   type UpdateKarmaRequest,
 } from "@/types/requests/configs";
-import { addDownloads } from "@/services/adddownload";
-import { Type } from "@sinclair/typebox";
 import type { UserTokenInfo } from "@/types/token";
+import { cleanConfig } from "@/utils/configcleaner";
 
 const routes: FastifyPluginAsync = async (server) => {
   server.get<GetConfigRequest, { Reply: ConfigInfo }>(

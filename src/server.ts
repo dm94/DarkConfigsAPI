@@ -1,15 +1,17 @@
-import fastify from "fastify";
-import config, { NodeEnv } from "./plugins/config.js";
-import cors from "@fastify/cors";
-import rateLimit from "@fastify/rate-limit";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import autoLoad from "@fastify/autoload";
+import cors from "@fastify/cors";
+import jwt from "@fastify/jwt";
+import mongodb from "@fastify/mongodb";
+import rateLimit from "@fastify/rate-limit";
 import swagger from "@fastify/swagger";
 import swaggerUi from "@fastify/swagger-ui";
-import mongodb from "@fastify/mongodb";
-import jwt from "@fastify/jwt";
+import fastify from "fastify";
+
+import config, { NodeEnv } from "./plugins/config.js";
 import { schema } from "./utils/swagger";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);

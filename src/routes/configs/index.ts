@@ -1,4 +1,8 @@
+import { Type } from "@sinclair/typebox";
+import type { FastifyPluginAsync } from "fastify";
+
 import type { ConfigFile } from "@/types/configfile";
+import { type ConfigInfo, ConfigInfoSchema } from "@/types/configinfo";
 import type { ConfigDTO } from "@/types/mongo/config";
 import {
   type GetConfigsRequest,
@@ -6,9 +10,6 @@ import {
   type UploadConfigRequest,
 } from "@/types/requests/configs";
 import { cleanConfig, getEnabledFeatures } from "@/utils/configcleaner";
-import { Type } from "@sinclair/typebox";
-import type { FastifyPluginAsync } from "fastify";
-import { type ConfigInfo, ConfigInfoSchema } from "@/types/configinfo";
 
 const routes: FastifyPluginAsync = async (server) => {
   server.get<GetConfigsRequest, { Reply: ConfigInfo[] }>(

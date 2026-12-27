@@ -5,8 +5,8 @@ process.on("unhandledRejection", (err) => {
   process.exit(1);
 });
 
-const port = +server.config.API_PORT;
-const host = server.config.API_HOST;
+const port = +(process.env.PORT || server.config.API_PORT || 3000);
+const host = server.config.API_HOST ?? "0.0.0.0";
 await server.listen({ host, port });
 
 for (const signal of ["SIGINT", "SIGTERM"]) {
