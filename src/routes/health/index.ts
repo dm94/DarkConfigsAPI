@@ -1,6 +1,6 @@
-import type { FastifyPluginAsync } from "fastify";
+import type { FastifyPluginCallback } from "fastify";
 
-const routes: FastifyPluginAsync = async (server) => {
+const routes: FastifyPluginCallback = (server) => {
   server.get(
     "/",
     {
@@ -18,7 +18,7 @@ const routes: FastifyPluginAsync = async (server) => {
         },
       },
     },
-    async (_request, reply) => {
+    (_request, reply) => {
       return reply.code(200).send({ status: "ok" });
     },
   );
